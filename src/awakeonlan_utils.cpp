@@ -1,4 +1,4 @@
-#include "utils.hpp"
+#include "awakeonlan_utils.hpp"
 
 #include <arpa/inet.h>
 #include <netinet/in.h>
@@ -12,7 +12,7 @@
 #include <string>
 #include <vector>
 
-namespace wol {
+namespace awakeonlan {
 
 constexpr int MAC_ADDR_SEPARATOR_COUNT = 5;
 constexpr uint8_t HEX_VAL_OFFSET = 10;
@@ -90,4 +90,4 @@ void hex_string_to_bytes_vec(std::string const& ascii_string, std::vector<uint8_
     }
 }
 
-}  // namespace wol
+}  // namespace awakeonlan

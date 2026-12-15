@@ -1,11 +1,11 @@
-#ifndef UTILS_HPP
-#define UTILS_HPP
+#ifndef AWAKEONLAN_UTILS_HPP
+#define AWAKEONLAN_UTILS_HPP
 
 #include <cstdint>
 #include <string>
 #include <vector>
 
-namespace wol {
+namespace awakeonlan {
 
 inline constexpr size_t MAC_ADDR_BYTE_SZ = 6;
 inline constexpr int MAC_ADDR_DIGIT_COUNT = 12;
@@ -25,6 +25,6 @@ uint8_t hex_digit_to_uint8(char str);
 
 void hex_string_to_bytes_vec(std::string const& ascii_string, std::vector<uint8_t>& bytes_vec);
 
-}  // namespace wol
+}  // namespace awakeonlan
 
-#endif  // UTILS_HPP
+#endif  // AWAKEONLAN_UTILS_HPP
