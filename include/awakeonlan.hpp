@@ -11,9 +11,9 @@
 #include <system_error>
 #include <vector>
 
-#include "utils.hpp"
+#include "awakeonlan_utils.hpp"
 
-namespace wol {
+namespace awakeonlan {
 
 inline constexpr uint16_t DEFAULT_PORT = 9;
 
@@ -61,6 +61,6 @@ class AWakeOnLAN {
     sockaddr_in6 server_address_v6_{};
 };
 
-}  // namespace wol
+}  // namespace awakeonlan
 
 #endif  // AWAKEONLAN_HPP

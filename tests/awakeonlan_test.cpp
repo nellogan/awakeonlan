@@ -16,7 +16,7 @@
 #include <system_error>
 #include <vector>
 
-#include "utils.hpp"
+#include "awakeonlan_utils.hpp"
 
 namespace {
 
@@ -29,21 +29,22 @@ std::vector<uint8_t> expected_magic_packet(char const* mac_arg, char const* pass
     std::string mac_str(mac_arg);
 
     if (mac_str.size() >= 3 && (mac_str[2] == ':' || mac_str[2] == '-')) {
-        wol::sanitize_mac_addr(mac_str.data());
-        mac_str.resize(wol::MAC_ADDR_DIGIT_COUNT);
+        awakeonlan::sanitize_mac_addr(mac_str.data());
+        mac_str.resize(awakeonlan::MAC_ADDR_DIGIT_COUNT);
     }
 
     std::vector<uint8_t> mac;
-    wol::hex_string_to_bytes_vec(mac_str, mac);
+    awakeonlan::hex_string_to_bytes_vec(mac_str, mac);
 
     std::string const passwd_str = (passwd_arg != nullptr) ? std::string(passwd_arg) : std::string();
 
     std::vector<uint8_t> packet;
-    packet.reserve(wol::MAC_ADDR_BYTE_SZ + (wol::WAKE_PACKET_MAC_REPEAT_COUNT * mac.size()) + passwd_str.length());
+    packet.reserve(awakeonlan::MAC_ADDR_BYTE_SZ + (awakeonlan::WAKE_PACKET_MAC_REPEAT_COUNT * mac.size()) +
+                   passwd_str.length());
 
-    packet.assign(wol::MAC_ADDR_BYTE_SZ, wol::WAKE_PACKET_HEADER_BYTE);
+    packet.assign(awakeonlan::MAC_ADDR_BYTE_SZ, awakeonlan::WAKE_PACKET_HEADER_BYTE);
 
-    for (int i = 0; i < wol::WAKE_PACKET_MAC_REPEAT_COUNT; ++i) {
+    for (int i = 0; i < awakeonlan::WAKE_PACKET_MAC_REPEAT_COUNT; ++i) {
         packet.insert(packet.end(), mac.begin(), mac.end());
     }
 
@@ -55,7 +56,7 @@ std::vector<uint8_t> expected_magic_packet(char const* mac_arg, char const* pass
 }
 
 int create_receiver_socket(char const* ip_addr, int port) {
-    int const domain = wol::determine_ip_version(ip_addr) == wol::IP_VERSION_4 ? AF_INET : AF_INET6;
+    int const domain = awakeonlan::determine_ip_version(ip_addr) == awakeonlan::IP_VERSION_4 ? AF_INET : AF_INET6;
 
     int const socket_fd = socket(domain, SOCK_DGRAM, IPPROTO_UDP);
     if (socket_fd < 0) {
@@ -110,14 +111,14 @@ void verify_packet(int socket_fd, std::vector<uint8_t> const& expected_packet) {
 }
 
 void run_system_test(char* ip_addr_arg, char* port_arg, char* mac_arg, char* passwd_arg, bool ipv6_toggle_arg) {
-    int const port = port_arg == nullptr ? wol::DEFAULT_PORT : std::stoi(port_arg);
+    int const port = port_arg == nullptr ? awakeonlan::DEFAULT_PORT : std::stoi(port_arg);
 
     int const receiver_fd = create_receiver_socket(ip_addr_arg, port);
     std::vector<uint8_t> const expected = expected_magic_packet(mac_arg, passwd_arg);
 
-    wol::AWakeOnLAN awakeonlan(ip_addr_arg, port_arg, mac_arg, passwd_arg, ipv6_toggle_arg);
+    awakeonlan::AWakeOnLAN awol(ip_addr_arg, port_arg, mac_arg, passwd_arg, ipv6_toggle_arg);
 
-    awakeonlan.send_magic_packet();
+    awol.send_magic_packet();
 
     verify_packet(receiver_fd, expected);
 }
@@ -185,14 +186,14 @@ void system_test_3() {
 //     char* passwd_arg = nullptr;
 //     bool const ipv6_toggle_arg = false;
 //
-//     wol::AWakeOnLAN awakeonlan(
+//     awakeonlan::AWakeOnLAN awol(
 //         ip_addr_arg.data(),
 //         port_arg.data(),
 //         mac_arg,
 //         passwd_arg,
 //         ipv6_toggle_arg);
 //
-//     awakeonlan.send_magic_packet();
+//     awol.send_magic_packet();
 // }
 //
 // void ipv4_broadcast_test() {
@@ -202,14 +203,14 @@ void system_test_3() {
 //     char* passwd_arg = nullptr;
 //     bool const ipv6_toggle_arg = false;
 //
-//     wol::AWakeOnLAN awakeonlan(
+//     awakeonlan::AWakeOnLAN awol(
 //         ip_addr_arg,
 //         port_arg,
 //         mac_arg,
 //         passwd_arg,
 //         ipv6_toggle_arg);
 //
-//     awakeonlan.send_magic_packet();
+//     awol.send_magic_packet();
 // }
 //
 // void ipv6_multicast_test() {
@@ -222,14 +223,14 @@ void system_test_3() {
 //     char* passwd_arg = nullptr;
 //     bool const ipv6_toggle_arg = false;
 //
-//     wol::AWakeOnLAN awakeonlan(
+//     awakeonlan::AWakeOnLAN awol(
 //         ip_addr_arg.data(),
 //         port_arg.data(),
 //         mac_arg,
 //         passwd_arg,
 //         ipv6_toggle_arg);
 //
-//     awakeonlan.send_magic_packet();
+//     awol.send_magic_packet();
 // }
 
 }  // namespace

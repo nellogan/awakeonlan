@@ -11,9 +11,9 @@
 #include <string>
 #include <system_error>
 
-#include "utils.hpp"
+#include "awakeonlan_utils.hpp"
 
-namespace wol {
+namespace awakeonlan {
 
 constexpr char const* DEFAULT_IPV4_BCAST = "255.255.255.255";
 constexpr char const* DEFAULT_IPV6_MCAST = "ff02::1";
@@ -137,4 +137,4 @@ void AWakeOnLAN::send_magic_packet() {
     }
 }
 
-}  // namespace wol
+}  // namespace awakeonlan

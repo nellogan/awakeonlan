@@ -5,8 +5,8 @@
 #include "awakeonlan.hpp"
 
 // NOLINTBEGIN(cppcoreguidelines-avoid-non-const-global-variables)
-char const* argp_program_version = "awakeonlan 0.0.1";
-char const* argp_program_bug_address = "...";
+char const* argp_program_version = "awakeonlan 1.0.0";
+char const* argp_program_bug_address = "https://github.com/nellogan/awakeonlan/issues";
 // NOLINTEND(cppcoreguidelines-avoid-non-const-global-variables)
 
 constexpr char const* DOC =
@@ -88,9 +88,9 @@ int main(int argc, char** argv) {
     Arguments arguments{};
     argp_parse(&ARGP_PARSER, argc, argv, 0, nullptr, &arguments);  // NOLINT(concurrency-mt-unsafe)
 
-    wol::AWakeOnLAN awakeonlan(arguments.ip_addr, arguments.port, arguments.mac_arg, arguments.passwd,
-                               arguments.ipv6_bcast_toggle);
-    awakeonlan.send_magic_packet();
+    awakeonlan::AWakeOnLAN awol(arguments.ip_addr, arguments.port, arguments.mac_arg, arguments.passwd,
+                                arguments.ipv6_bcast_toggle);
+    awol.send_magic_packet();
 
     return 0;
 }
